@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#10131c">
+  <title>星环防线 · 塔防小游戏</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="app">
+    <header class="header">
+      <a class="brand" href="./" aria-label="星环防线首页"><span class="brand-icon">✳</span><span>ORBIT<span class="brand-divider">/</span>DEFENSE</span></a>
+      <div class="header-right"><span class="live-dot"></span> 离线单人战役 <button class="icon-button" id="help-button" title="游戏玩法" aria-label="游戏玩法">?</button></div>
+    </header>
+
+    <section class="heading">
+      <div><div class="eyebrow">SECTOR 07 · THE LAST GARDEN</div><h1>星环防线<span>守住最后一片星光。</span></h1></div>
+      <button class="text-button" id="restart-button">↻ <span>重新开始</span></button>
+    </section>
+
+    <section class="stats" aria-label="战场状态">
+      <div class="stat"><span class="stat-icon purple">◈</span><div><span class="stat-label">能量晶体</span><strong id="money">240</strong></div><span class="stat-note">建造 / 升级</span></div>
+      <div class="stat"><span class="stat-icon pink">♡</span><div><span class="stat-label">核心完整度</span><strong><span id="lives">20</span><small> / 20</small></strong></div><div class="health-track"><span id="health-bar"></span></div></div>
+      <div class="stat"><span class="stat-icon mint">≋</span><div><span class="stat-label">入侵波次</span><strong><span id="wave">0</span><small> / 15</small></strong></div><span class="stat-note" id="phase">准备部署</span></div>
+    </section>
+
+    <div class="game-layout">
+      <section class="battlefield-panel">
+        <div class="panel-heading"><span><i class="live-dot"></i> 星光花园 <small> / 战术视图</small></span><span class="map-tag">01 — 15 WAVES</span></div>
+        <div class="canvas-wrap" id="canvas-wrap">
+          <canvas id="game" width="960" height="600" tabindex="0" aria-label="塔防地图。选择防御塔后点击空地建造，点击已有防御塔可升级。"></canvas>
+          <div class="map-caption"><span class="legend-dot"></span> 入口 <span class="caption-line"></span> <span class="legend-dot core"></span> 能量核心</div>
+          <div class="overlay" id="end-overlay" hidden>
+            <div class="end-card"><div class="end-symbol" id="end-symbol">✦</div><div class="eyebrow" id="end-eyebrow">MISSION COMPLETE</div><h2 id="end-title">星光依然闪耀</h2><p id="end-description"></p><button class="primary-button" id="play-again">再来一局 ↗</button></div>
+          </div>
+          <div class="pause-label" id="pause-label" hidden>已暂停<span>按空格键继续</span></div>
+        </div>
+        <div class="battlefield-footer"><span id="map-hint"><span class="hint-icon">⌁</span> 选择右侧防御塔，点击空地部署</span><span class="coordinates" id="coordinates">GRID 16 × 10</span></div>
+        <div class="controls">
+          <div class="control-buttons"><button class="secondary-button" id="pause-button" aria-label="暂停游戏">Ⅱ <span>暂停</span></button><button class="secondary-button speed-button" id="speed-button" title="切换游戏速度">1× <span>速度</span></button><label class="auto-control"><input type="checkbox" id="auto-wave"><span class="switch"></span>自动出击</label></div>
+          <button class="primary-button" id="wave-button">开始第 1 波 <span>→</span></button>
+        </div>
+      </section>
+
+      <aside class="sidebar">
+        <section class="arsenal">
+          <div class="section-title"><h2>防御工事</h2><span>BUILD TOWERS</span></div>
+          <p class="section-subtitle">不同火力，相互配合。</p>
+          <button class="tower-card" data-tower="pulse"><span class="tower-art pulse-art"><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M32 7 53 19v26L32 57 11 45V19Z"/><circle cx="32" cy="32" r="12"/><path d="M32 10v19m-6 0h12"/></svg></span><span class="tower-copy"><strong>脉冲炮 <kbd>1</kbd></strong><span>精准速射 · 单体输出</span><b>◈ 70</b></span></button>
+          <button class="tower-card" data-tower="frost"><span class="tower-art frost-art"><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M32 7 53 19v26L32 57 11 45V19Z"/><path d="M32 17v30M19 24l26 16M19 40l26-16m-18-1 5 5 5-5m-10 18 5-5 5 5"/></svg></span><span class="tower-copy"><strong>霜冻塔 <kbd>2</kbd></strong><span>减速牵制 · 延缓入侵</span><b>◈ 110</b></span></button>
+          <button class="tower-card" data-tower="nova"><span class="tower-art nova-art"><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M32 7 53 19v26L32 57 11 45V19Z"/><path d="m32 16 5 11 11 5-11 5-5 11-5-11-11-5 11-5Z"/></svg></span><span class="tower-copy"><strong>星爆炮 <kbd>3</kbd></strong><span>范围轰炸 · 集群克星</span><b>◈ 140</b></span></button>
+        </section>
+
+        <section class="info-panel" id="info-panel" aria-live="polite"></section>
+        <section class="next-wave"><div class="section-title"><h2>入侵情报</h2><span class="intel-dot"></span></div><div class="enemy-preview"><span class="enemy-art">◇</span><div><strong id="intel-title">侦察者正在接近</strong><p id="intel-description">第 1 波 · 7 个目标</p></div></div><div class="wave-progress"><span id="wave-progress"></span></div><div class="intel-footer"><span id="remaining">等待出击</span><span id="kills">击败 0</span></div></section>
+      </aside>
+    </div>
+    <footer class="page-footer"><span><span class="live-dot"></span> 一点策略，无限星光。</span><span>1 / 2 / 3 选择防御塔 <i>·</i> 空格 暂停 <i>·</i> ESC 取消</span></footer>
+  </main>
+  <div id="toast" role="status" aria-live="polite"></div>
+  <dialog id="help-dialog"><button class="dialog-close icon-button" id="close-help" aria-label="关闭">×</button><div class="eyebrow">FIELD MANUAL</div><h2>欢迎来到星光花园</h2><p>敌人会沿着紫色道路进攻右下方的能量核心。布置防御塔，守住 <strong>15 波</strong>入侵即可获胜。</p><ol><li>选择防御塔，点击道路以外的空格建造。</li><li>击败敌人获得晶体。点击已有的塔可升级或出售。</li><li>霜冻塔减速，星爆炮清理集群，脉冲炮收割漏网之鱼。</li><li>点击「开始下一波」出击，也可以启用自动出击。</li><li>每 5 波出现重装首领，穿过防线会损失 3 点核心完整度。</li></ol><button class="primary-button" id="help-ready">准备好了 →</button></dialog>
+  <dialog id="restart-dialog"><div class="eyebrow">NEW MISSION</div><h2>重新开始战役？</h2><p>本局进度将重置，晶体和核心完整度会恢复。</p><div class="dialog-actions"><button class="secondary-button" id="cancel-restart">继续战斗</button><button class="primary-button" id="confirm-restart">重新开始</button></div></dialog>
+  <script src="game.js"></script>
+</body>
+</html>
