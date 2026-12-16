@@ -2,6 +2,12 @@
 
 零依赖的中文浏览器塔防小游戏，使用原生 JavaScript 与 Canvas 绘制。
 
+## 在线游玩
+
+**[点击开始游戏](https://zongdexian.github.io/tower-defense/)**
+
+无需安装或登录，电脑和手机浏览器均可游玩。
+
 ## 开始游戏
 
 直接使用浏览器打开 `index.html`，不需要安装依赖，也不需要联网。
